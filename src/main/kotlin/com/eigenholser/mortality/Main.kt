@@ -8,22 +8,37 @@ import java.io.File
 import java.io.InputStreamReader
 
 fun main() {
-    val dataset = "VS24MORT.DUSMCPUB_r20251208"
-    val home = System.getenv("HOME")
-    val filename = "$home/Projects/SUID/mortality-multiple-cause/$dataset"
-    val beanReader = beanReader(filename)
+    val dataset = listOf(
+        "VS15MORT.DUSMCPUB",
+        "VS16MORT.DUSMCPUB",
+        "VS17MORT.DUSMCPUB",
+        "Mort2018US.PubUse.txt",
+        "VS19MORT.DUSMCPUB_r20210304",
+        "VS20MORT.DUSMCPUB_r20220105",
+        "VS21MORT.DUSMCPUB_r20230320.txt",
+        "VS22MORT.DUSMCPUB_r20240307",
+        "VS23MORT.DUSMCPUB_r20241030",
+        "VS24MORT.DUSMCPUB_r20251208",
+    )
 
-    var totalRecordCount = 0
-    val count = generateSequence {
-        (beanReader.read() as? MortalityMultipleCodPublicUse)
-            ?.also { totalRecordCount = beanReader.lineNumber }
-    }
-        .filter { regionOfInterest(it.monthOfDeath) && it.detailAge.lessThanEqualSixMonths() }
-        .count()
+    val dataroot = System.getenv("MORTALITY_DATAROOT")
 
-    println(dataset)
-    println("Filtered mortality: $count")
-    println("Total mortality: $totalRecordCount")
+    dataset
+        .forEach { ds ->
+            var totalRecordCount = 0
+            val filename = "$dataroot/$ds"
+            val beanReader = beanReader(filename)
+            val count = generateSequence {
+                (beanReader.read() as? MortalityMultipleCodPublicUse)
+                    ?.also { totalRecordCount = beanReader.lineNumber }
+            }
+                .filter { it.detailAge.lessThanEqualSixMonths() }
+                .count()
+
+            println(ds)
+            println("Filtered mortality: $count")
+            println("Total mortality: $totalRecordCount")
+        }
 }
 
 fun DetailAge.lessThanFiveYears() = number < 5 && timeUnitOfMeasure == TimeUnitOfMeasure.YEAR
