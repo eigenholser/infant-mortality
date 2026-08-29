@@ -5,3 +5,8 @@ Data for each year may be downloaded from the
 
 Record layout and field descriptions provided in the
 [User Manual.](https://www.cdc.gov/nchs/data_access/Vitalstatsonline.htm#Mortality_Multiple)
+
+## Local Execution
+
+Define environment variable `MORTALITY_DATAROOT` that specifies the path to
+downloaded mortality data files.
