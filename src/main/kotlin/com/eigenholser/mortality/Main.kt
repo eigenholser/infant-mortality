@@ -32,7 +32,7 @@ fun main() {
                 (beanReader.read() as? MortalityMultipleCodPublicUse)
                     ?.also { totalRecordCount = beanReader.lineNumber }
             }
-                .filter { it.detailAge.lessThanEqualSixMonths() }
+                .filter { it.detailAge.lessThanTwelveMonths() }
                 .count()
 
             println(ds)
@@ -41,9 +41,35 @@ fun main() {
         }
 }
 
-fun DetailAge.lessThanFiveYears() = number < 5 && timeUnitOfMeasure == TimeUnitOfMeasure.YEAR
-fun DetailAge.lessThanTwelveMonths() = number <= 12 && timeUnitOfMeasure == TimeUnitOfMeasure.MONTH
-fun DetailAge.lessThanEqualSixMonths() = number <= 6 && timeUnitOfMeasure == TimeUnitOfMeasure.MONTH
+fun DetailAge.lessThanFiveYears() =
+    listOf(
+        number < 5 && timeUnitOfMeasure == TimeUnitOfMeasure.YEAR,
+        number <= 12 && timeUnitOfMeasure == TimeUnitOfMeasure.MONTH,
+        number <= 27 && timeUnitOfMeasure == TimeUnitOfMeasure.DAY,
+        number <= 24 && timeUnitOfMeasure == TimeUnitOfMeasure.HOUR,
+        number <= 60 && timeUnitOfMeasure == TimeUnitOfMeasure.MINUTE,
+    )
+        .any { it }
+
+fun DetailAge.lessThanTwelveMonths() =
+    listOf(
+        number <= 1 && timeUnitOfMeasure == TimeUnitOfMeasure.YEAR,
+        number <= 12 && timeUnitOfMeasure == TimeUnitOfMeasure.MONTH,
+        number <= 27 && timeUnitOfMeasure == TimeUnitOfMeasure.DAY,
+        number <= 24 && timeUnitOfMeasure == TimeUnitOfMeasure.HOUR,
+        number <= 60 && timeUnitOfMeasure == TimeUnitOfMeasure.MINUTE,
+    )
+        .any { it }
+
+fun DetailAge.lessThanEqualSixMonths() =
+    listOf(
+        number <= 6 && timeUnitOfMeasure == TimeUnitOfMeasure.MONTH,
+        number <= 27 && timeUnitOfMeasure == TimeUnitOfMeasure.DAY,
+        number <= 24 && timeUnitOfMeasure == TimeUnitOfMeasure.HOUR,
+        number <= 60 && timeUnitOfMeasure == TimeUnitOfMeasure.MINUTE,
+    )
+        .any { it }
+
 fun regionOfInterest(month: Int) = listOf(3, 4, 5, 6).contains(month)
 
 fun streamBuilder(): StreamBuilder =
